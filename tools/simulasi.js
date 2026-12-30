@@ -1,5 +1,5 @@
 // Menjalankan Kokpit dengan tiga router tiruan dan riwayat contoh, di folder data terpisah.
-// Pakai: npm run simulasi   lalu buka http://127.0.0.1:3090 (admin / kokpit-demo)
+// Pakai: npm run simulasi   lalu buka http://127.0.0.1:3091 (admin / kokpit-demo)
 import { rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -8,7 +8,7 @@ import { hashPassword } from '../src/auth.js';
 import { fakeRouter } from './router-palsu.js';
 
 // Port web menentukan folder data dan port SNMP, jadi dua simulasi bisa berjalan bersamaan.
-const port = Number(process.env.PORT) || 3090;
+const port = Number(process.env.PORT) || 3091;
 const dataDir = join(tmpdir(), `kokpit-simulasi-${port}`);
 rmSync(dataDir, { recursive: true, force: true });
 const kokpit = createApp({ dataDir, interval: 2000, adminPassword: 'kokpit-demo' });
@@ -26,7 +26,7 @@ const now = Math.floor(Date.now() / 1000);
 const mid = ((now + 7 * 3600) % 86400);
 
 plan.forEach((r, n) => {
-  r.port += (port - 3090) * 10;
+  r.port += (port - 3091) * 10;
   const ifaces = r.vlans.map(([name, comment], i) => ({ index: 20 + i, name, comment, type: 135 }));
   r.sim = fakeRouter({ port: r.port, name: r.name, model: r.model, ifaces: [{ index: 1, name: 'ether1', type: 6, speed: 1000 }, ...ifaces], cpu: Array(r.cores).fill(r.cpu), mem: r.mem, disk: 22 + n * 9, temp: r.temp });
   const dev = Number(db.run("INSERT INTO devices (name, host, port, community) VALUES (?, '127.0.0.1', ?, 'public')", r.name, r.port).lastInsertRowid);

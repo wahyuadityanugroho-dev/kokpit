@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 import { createApp } from './src/app.js';
 
 const here = dirname(fileURLToPath(import.meta.url));
-const port = Number(process.env.PORT) || 3080;
+const port = Number(process.env.PORT) || 3090;
 const host = process.env.HOST || '127.0.0.1';
 const kokpit = createApp({ dataDir: process.env.DATA_DIR || join(here, 'data') });
 

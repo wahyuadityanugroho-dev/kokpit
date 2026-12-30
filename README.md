@@ -9,7 +9,7 @@ npm install
 npm run simulasi
 ```
 
-Buka http://127.0.0.1:3090 dan masuk sebagai `admin` / `kokpit-demo` atau `mitra` / `mitra-demo`. Data simulasi terpisah dari data asli. Ketik `panas`, `mati`, atau `normal` di terminal untuk memicu dan mengakhiri alarm.
+Buka http://127.0.0.1:3091 dan masuk sebagai `admin` / `kokpit-demo` atau `mitra` / `mitra-demo`. Data simulasi terpisah dari data asli. Ketik `panas`, `mati`, atau `normal` di terminal untuk memicu dan mengakhiri alarm.
 
 ## 1. Siapkan MikroTik
 
@@ -33,14 +33,14 @@ SNMP v2c tidak terenkripsi. Kalau server berada di internet, hubungkan lewat VPN
 4. **Jalankan:** Website, tab *Node project*, *Add Node project*.
    - Path: `/www/wwwroot/kokpit`
    - Run opt / startup: `start` (atau berkas `server.js`)
-   - Port: `3080`
+   - Port: `3090`
    - User: `www`, dan pastikan folder proyek dimiliki `www` supaya `data/` bisa dibuat
    - Aktifkan *Boot/Follow system startup*
 5. **Domain:** isi domain di proyek itu, lalu aktifkan SSL. HTTPS juga diperlukan supaya browser bisa mencegah layar NOC tidur.
 
 Nama menu dapat sedikit berbeda menurut versi aaPanel.
 
-Port 3080 hanya terbuka untuk server itu sendiri (`127.0.0.1`), jadi tidak perlu dibuka di firewall. Untuk mengaksesnya langsung lewat IP di jaringan lokal tanpa domain, tambahkan variabel `HOST=0.0.0.0`.
+Port 3090 hanya terbuka untuk server itu sendiri (`127.0.0.1`), jadi tidak perlu dibuka di firewall. Untuk mengaksesnya langsung lewat IP di jaringan lokal tanpa domain, tambahkan variabel `HOST=0.0.0.0`.
 
 Bila angka di layar tidak bergerak tetapi muncul setelah dimuat ulang, reverse proxy menahan siaran langsung. Tambahkan di konfigurasi Nginx situs, dalam blok `location` proxy:
 
@@ -84,7 +84,7 @@ chrome --kiosk --autoplay-policy=no-user-gesture-required "https://domain-anda/l
 
 | Variabel | Bawaan | Guna |
 |---|---|---|
-| `PORT` | `3080` | Port web |
+| `PORT` | `3090` | Port web |
 | `HOST` | `127.0.0.1` | Alamat yang didengarkan |
 | `DATA_DIR` | `./data` | Folder database |
 
